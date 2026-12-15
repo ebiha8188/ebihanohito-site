@@ -63,6 +63,12 @@
   .body { display: grid; align-content: start; gap: 8px; }
   .model { margin: 0; font-family: var(--display); font-weight: 400; font-size: 20px; line-height: 1.3; letter-spacing: 0.02em; }
   .title { margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.6; }
+  .game-name { margin: 0; font-weight: 700; font-size: 15px; line-height: 1.5; }
+  .desc { margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.7; }
+  .tags { display: flex; flex-wrap: wrap; margin: 0; padding: 0; list-style: none; color: var(--muted); font-size: 12px; font-weight: 700; }
+  .tags li + li::before { content: "/"; margin: 0 8px; opacity: 0.5; font-weight: 500; }
+  .game .actions { align-self: end; }
+  .game:not(.wide) .body { grid-template-rows: auto auto auto auto 1fr; }
   .actions { margin-top: 6px; }
   .play { display: inline-flex; align-items: center; justify-content: center; padding: 9px 18px; border-radius: 8px; background: var(--accent); color: var(--accent-ink); font-weight: 700; font-size: 14.5px; line-height: 1.4; text-decoration: none; transition: filter 0.15s, transform 0.08s; }
   .play:hover { filter: brightness(1.08); }
@@ -100,30 +106,36 @@
     <p class="lead">まったく同じプロンプトを3つのAIに渡して、それぞれにブラウザゲームを作らせました。どれから遊んでもかまいません。</p>
   </header>
 
-  <!-- ゲームが届いたら：thumb を <a> にして画像を入れ、.soon を「遊ぶ」ボタンに差し替える -->
+  <!-- 各ゲームはフォルダごとに置く（fugu / opus / gemini / opus-tools）。説明文は各モデルが書いた info.json から -->
   <ul class="games">
     <li class="game">
-      <div class="thumb"><span class="thumb-name">fugu-max-v2.0</span></div>
+      <a class="thumb" href="fugu/" aria-label="fugu-max-v2.0 のゲームを遊ぶ"><img src="fugu/thumbnail.png" alt="深夜キャンパス・サバイバーのプレイ画面" width="1280" height="720" loading="lazy"></a>
       <div class="body">
         <h2 class="model">fugu-max-v2.0</h2>
-        <p class="title">ゲームは準備中です。</p>
-        <div class="actions"><span class="soon">準備中</span></div>
+        <p class="game-name">深夜キャンパス・サバイバー</p>
+        <p class="desc">痩せ型の大学生ユウを操作し、ペンギンやサルを自動スキルで撃退しながら3ランクの夜食を集める2Dサバイバル。朝までの2分30秒を生き延びればクリア。</p>
+        <ul class="tags"><li>PC・スマホ</li><li>2分30秒</li></ul>
+        <div class="actions"><a class="play" href="fugu/">遊ぶ</a></div>
       </div>
     </li>
     <li class="game">
-      <div class="thumb"><span class="thumb-name">Claude Opus 5.5</span></div>
+      <a class="thumb" href="opus/" aria-label="Claude Opus 5.5 のゲームを遊ぶ"><img src="opus/thumbnail.png" alt="ゲーマー大学生サバイバーのプレイ画面" width="1280" height="720" loading="lazy"></a>
       <div class="body">
         <h2 class="model">Claude Opus 5.5</h2>
-        <p class="title">ゲームは準備中です。</p>
-        <div class="actions"><span class="soon">準備中</span></div>
+        <p class="game-name">ゲーマー大学生サバイバー</p>
+        <p class="desc">徹夜明けのキャンパスに押し寄せるペンギンとサルから、痩せたゲーマー大学生が夜明けまで生き延びるヴァンパイアサバイバー風アクション。食べ物で経験値を稼ぎ、ゲーマー技を強化しよう。</p>
+        <ul class="tags"><li>PC・スマホ</li><li>10分（ショート5分）</li></ul>
+        <div class="actions"><a class="play" href="opus/">遊ぶ</a></div>
       </div>
     </li>
     <li class="game">
-      <div class="thumb"><span class="thumb-name">Gemini 4 Neon</span></div>
+      <a class="thumb" href="gemini/" aria-label="Gemini 4 Neon のゲームを遊ぶ"><img src="gemini/thumbnail.png" alt="深夜ゲーマーサバイバーのタイトル画面" width="1280" height="720" loading="lazy"></a>
       <div class="body">
         <h2 class="model">Gemini 4 Neon</h2>
-        <p class="title">ゲームは準備中です。</p>
-        <div class="actions"><span class="soon">準備中</span></div>
+        <p class="game-name">深夜ゲーマーサバイバー 〜単位争奪戦〜</p>
+        <p class="desc">痩せたゲーマー大学生を操作し、押し寄せるペンギンとサルから3分間生き延びる2Dアクション。食べ物を拾ってレベルアップし、ゲーマー系スキルを強化しよう。</p>
+        <ul class="tags"><li>PC・スマホ</li><li>3分</li></ul>
+        <div class="actions"><a class="play" href="gemini/">遊ぶ</a></div>
       </div>
     </li>
   </ul>

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>深夜ゲーマーサバイバー 〜単位争奪戦〜</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="game-root">
+    <canvas id="game-canvas"></canvas>
+
+    <!-- In-Game HUD -->
+    <div id="hud" class="hidden">
+      <!-- Top EXP bar -->
+      <div class="exp-bar-wrap">
+        <div class="exp-bar-bg">
+          <div id="exp-bar-fill" class="exp-bar-fill"></div>
+        </div>
+        <div class="exp-bar-meta">
+          <span id="hud-level" class="badge badge-cyan">LV. 1</span>
+          <span id="hud-exp-text" class="exp-text">0 / 25 EXP</span>
+        </div>
+      </div>
+
+      <!-- Top Center Timer & Wave -->
+      <div class="hud-top-center">
+        <div id="hud-timer" class="timer-display">00:00</div>
+        <div id="hud-wave" class="wave-label">WAVE 1 / 1限目の足音</div>
+      </div>
+
+      <!-- Top Right Stats & Controls -->
+      <div class="hud-top-right">
+        <div class="stat-pill">
+          <span class="stat-icon">☠</span>
+          <span id="hud-kills">0</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-icon">★</span>
+          <span id="hud-score">0</span>
+        </div>
+        <button id="btn-mute" class="icon-btn" title="サウンド ON/OFF (M)">🔊</button>
+        <button id="btn-pause" class="icon-btn" title="ポーズ (ESC / P)">⏸</button>
+      </div>
+
+      <!-- Boss HP Bar -->
+      <div id="boss-bar-wrap" class="boss-bar-wrap hidden">
+        <div id="boss-name" class="boss-name">皇帝ペンギンΩ</div>
+        <div class="boss-hp-bg">
+          <div id="boss-hp-fill" class="boss-hp-fill"></div>
+        </div>
+      </div>
+
+      <!-- Announcement Banner -->
+      <div id="wave-banner" class="wave-banner hidden"></div>
+
+      <!-- Bottom Left: HP & Equipped Skills -->
+      <div class="hud-bottom-left">
+        <div class="hp-panel">
+          <div class="hp-label-row">
+            <span class="hp-title">HP</span>
+            <span id="hud-hp-text" class="hp-numbers">100 / 100</span>
+          </div>
+          <div class="hp-bar-bg">
+            <div id="hp-bar-fill" class="hp-bar-fill"></div>
+          </div>
+        </div>
+        <div id="hud-skills" class="skill-slots"></div>
+      </div>
+
+      <!-- Bottom Right: Mini Controls Hint -->
+      <div class="hud-bottom-right">
+        <div class="hint-chip">WASD / 矢印キー: 移動</div>
+        <div class="hint-chip">攻撃: オート発動</div>
+        <div class="hint-chip">ESC: ポーズ</div>
+      </div>
+    </div>
+
+    <!-- Title Screen Overlay -->
+    <div id="screen-title" class="overlay">
+      <div class="panel title-panel">
+        <div class="title-eyebrow">VAMPIRE SURVIVORS-LIKE 2D ACTION</div>
+        <h1 class="game-title">
+          <span class="rgb-text">深夜ゲーマーサバイバー</span>
+        </h1>
+        <p class="game-subtitle">〜ペンギン＆サル襲来！徹夜のキャンパスを生き延びろ〜</p>
+
+        <div class="title-showcase">
+          <div class="showcase-card">
+            <canvas id="preview-hero" width="64" height="64"></canvas>
+            <div class="showcase-info">
+              <div class="showcase-name">主人公：痩せた大学生</div>
+              <div class="showcase-desc">ゲーミングスキルを駆使して3分間生き残れ！</div>
+            </div>
+          </div>
+          <div class="showcase-card">
+            <div class="enemy-previews">
+              <canvas id="preview-penguin" width="48" height="48"></canvas>
+              <canvas id="preview-monkey" width="48" height="48"></canvas>
+            </div>
+            <div class="showcase-info">
+              <div class="showcase-name">敵：ペンギン ＆ サル</div>
+              <div class="showcase-desc">滑走突進ペンギンやバナナ投げサルが襲来！</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="food-legend">
+          <div class="legend-title">ドロップ食べ物（経験値ランク3段階）</div>
+          <div class="food-legend-row">
+            <div class="food-tier tier-1">
+              <canvas id="preview-food1" width="32" height="32"></canvas>
+              <div>
+                <div class="food-tier-name">★1 コンビニおにぎり</div>
+                <div class="food-tier-exp">+10 EXP</div>
+              </div>
+            </div>
+            <div class="food-tier tier-2">
+              <canvas id="preview-food2" width="32" height="32"></canvas>
+              <div>
+                <div class="food-tier-name">★2 特盛カップ麺</div>
+                <div class="food-tier-exp">+35 EXP</div>
+              </div>
+            </div>
+            <div class="food-tier tier-3">
+              <canvas id="preview-food3" width="32" height="32"></canvas>
+              <div>
+                <div class="food-tier-name">★3 学食カツカレー特盛</div>
+                <div class="food-tier-exp">+120 EXP &amp; HP回復</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="title-actions">
+          <button id="btn-start" class="btn btn-primary btn-large">▶ ゲームスタート</button>
+          <div class="title-meta">
+            <span>操作: WASD / 矢印キー（マウスドラッグ移動も可）</span>
+            <span id="title-best">BEST TIME: 00:00 / HIGH SCORE: 0</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Level Up Modal -->
+    <div id="screen-levelup" class="overlay hidden">
+      <div class="panel levelup-panel">
+        <div class="levelup-badge">LEVEL UP!</div>
+        <h2 id="levelup-title" class="levelup-title">LV. 2 に到達！スキルを選択</h2>
+        <p class="levelup-sub">キーボード [1] [2] [3] またはクリックで選択</p>
+        <div id="levelup-cards" class="levelup-cards"></div>
+      </div>
+    </div>
+
+    <!-- Pause Modal -->
+    <div id="screen-pause" class="overlay hidden">
+      <div class="panel pause-panel">
+        <h2>PAUSED</h2>
+        <div id="pause-stats" class="pause-stats"></div>
+        <div id="pause-skills" class="pause-skills-list"></div>
+        <div class="modal-actions">
+          <button id="btn-resume" class="btn btn-primary">▶ ゲーム再開</button>
+          <button id="btn-pause-retry" class="btn btn-secondary">↻ 最初からリトライ</button>
+          <button id="btn-pause-title" class="btn btn-ghost">タイトルへ戻る</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Game Over / Clear Result Modal -->
+    <div id="screen-result" class="overlay hidden">
+      <div class="panel result-panel">
+        <div id="result-badge" class="result-badge">GAME OVER</div>
+        <h2 id="result-title" class="result-title">単位を落とした…</h2>
+        <p id="result-subtitle" class="result-subtitle">深夜のキャンパスに力尽きた</p>
+
+        <div class="result-grid">
+          <div class="result-stat">
+            <span class="result-label">生存時間</span>
+            <span id="res-time" class="result-val">00:00</span>
+          </div>
+          <div class="result-stat">
+            <span class="result-label">到達レベル</span>
+            <span id="res-level" class="result-val">LV. 1</span>
+          </div>
+          <div class="result-stat">
+            <span class="result-label">スコア</span>
+            <span id="res-score" class="result-val">0</span>
+          </div>
+          <div class="result-stat">
+            <span class="result-label">撃破数</span>
+            <span id="res-kills" class="result-val">0</span>
+          </div>
+        </div>
+
+        <div class="result-breakdown">
+          <div class="breakdown-row">
+            <span>ペンギン撃破: <strong id="res-penguins">0</strong></span>
+            <span>サル撃破: <strong id="res-monkeys">0</strong></span>
+          </div>
+          <div class="breakdown-row">
+            <span>拾った食べ物:</span>
+            <span>★1おにぎり <strong id="res-food1">0</strong></span>
+            <span>★2カップ麺 <strong id="res-food2">0</strong></span>
+            <span>★3カツカレー <strong id="res-food3">0</strong></span>
+          </div>
+        </div>
+
+        <div id="result-skills" class="result-skills"></div>
+
+        <div class="modal-actions">
+          <button id="btn-retry" class="btn btn-primary btn-large">↻ もう一度プレイ (リトライ)</button>
+          <button id="btn-result-title" class="btn btn-ghost">タイトルへ戻る</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/sprites.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/skills.js"></script>
+  <script src="js/entities.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
