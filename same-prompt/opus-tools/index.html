@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>ゲーマー大学生サバイバー REAL</title>
+<meta name="claude:search" content="ヴァンパイアサバイバー風の2Dアクションゲームの、写真風グラフィック版。痩せたゲーマー大学生を操作し、押し寄せるペンギンとサルを自動攻撃で倒しながら夜明けまで生き延びる。おにぎり・カップ麺・牛丼を拾って経験値を貯め、キーボード連射やエイムbotなどゲーマーらしいスキルを獲得・強化する。ローグライト、ブラウザゲーム、サバイバー系。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="game"></canvas>
+<div id="loading" class="loading">読み込み中…</div>
+
+<!-- タイトル -->
+<div id="title" class="screen">
+  <div class="panel title-panel">
+    <div class="logo">GAMER SURVIVOR <span class="real">REAL</span></div>
+    <h1>ゲーマー大学生サバイバー</h1>
+    <p class="sub">〜 徹夜明けのペンギンとサル 〜</p>
+    <div id="title-sprites" class="title-sprites"></div>
+    <p class="story">レポート締切の前夜。徹夜でゲームをしていたら、なぜかキャンパスに<b>ペンギン</b>と<b>サル</b>があふれ出した！<br>ゲーマーの技で戦い、夜が明けるまで生き延びろ！</p>
+    <div class="btns">
+      <button class="btn primary" data-mode="600">▶ 通常モード（10分）<small>Enter</small></button>
+      <button class="btn" data-mode="300">▶ ショートモード（5分）<small>2</small></button>
+    </div>
+    <div class="howto">
+      <div><b>移動</b> WASD / 矢印キー（スマホ・マウスはドラッグ）　<b>攻撃</b> 自動</div>
+      <div>食べ物を拾って経験値 → レベルアップでスキルを獲得・強化</div>
+      <div><b>P / Esc</b> ポーズ　<b>M</b> ミュート</div>
+    </div>
+    <div class="title-foot">
+      <div id="best" class="best"></div>
+      <button id="btn-mute" class="btn tiny">🔊 サウンドON</button>
+    </div>
+  </div>
+</div>
+
+<!-- レベルアップ -->
+<div id="levelup" class="screen hidden">
+  <div id="lv-panel" class="panel lv-panel">
+    <div id="lv-title" class="lv-title">LEVEL UP!</div>
+    <div id="lv-sub" class="lv-sub"></div>
+    <div id="cards" class="cards"></div>
+    <div class="hint">クリック / 1〜3キー / ←→+Enter で選択</div>
+    <div id="lv-btns" class="lv-btns">
+      <button id="btn-reroll" class="btn small">🎲 リセマラ</button>
+      <button id="btn-skip" class="btn small">スキップ（HP少し回復）[X]</button>
+    </div>
+    <div id="lv-build" class="build"></div>
+  </div>
+</div>
+
+<!-- ポーズ -->
+<div id="pause" class="screen hidden">
+  <div class="panel">
+    <div class="lv-title">PAUSE</div>
+    <div id="pause-info" class="lv-sub"></div>
+    <div id="pause-build" class="build"></div>
+    <div class="btns">
+      <button id="btn-resume" class="btn primary">▶ 再開（P）</button>
+      <button id="btn-quit" class="btn">タイトルへ（Q）</button>
+    </div>
+  </div>
+</div>
+
+<!-- リザルト -->
+<div id="result" class="screen hidden">
+  <div class="panel result-panel">
+    <div id="res-title" class="res-title"></div>
+    <div id="res-msg" class="res-msg"></div>
+    <div id="res-stats" class="stats"></div>
+    <div id="res-build" class="build"></div>
+    <div class="btns">
+      <button id="btn-retry" class="btn primary">↻ もう一度（Enter）</button>
+      <button id="btn-title" class="btn">タイトルへ（Esc）</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="js/sprites.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/data.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>

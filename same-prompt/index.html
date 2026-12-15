@@ -82,6 +82,8 @@
   .extra-head { display: grid; gap: 8px; }
   .extra-title { margin: 0; font-family: var(--display); font-weight: 400; font-size: 24px; letter-spacing: 0.02em; line-height: 1.3; }
   .game.wide { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: none; gap: 20px; align-items: center; }
+  .how { grid-column: 1 / -1; display: grid; gap: 4px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .how-title { margin: 0; color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: 0.1em; }
 
   footer { color: var(--muted); font-size: 12px; }
 
@@ -119,7 +121,7 @@
       </div>
     </li>
     <li class="game">
-      <a class="thumb" href="opus/" aria-label="Claude Opus 5.5 のゲームを遊ぶ"><img src="opus/thumbnail.png" alt="ゲーマー大学生サバイバーのプレイ画面" width="1280" height="720" loading="lazy"></a>
+      <a class="thumb" href="opus/" aria-label="Claude Opus 5.5 のゲームを遊ぶ"><img src="opus/thumbnail.png" alt="ゲーマー大学生サバイバーのキービジュアル" width="1280" height="720" loading="lazy"></a>
       <div class="body">
         <h2 class="model">Claude Opus 5.5</h2>
         <p class="game-name">ゲーマー大学生サバイバー</p>
@@ -148,11 +150,18 @@
       <p class="lead">同じお題で、Claude Opus 5.5 に各種ツールを使わせて作った、より手の込んだバージョンです。</p>
     </div>
     <div class="game wide">
-      <div class="thumb"><span class="thumb-name">Claude Opus 5.5<br>ツールあり</span></div>
+      <a class="thumb" href="opus-tools/" aria-label="Claude Opus 5.5（ツールあり）のゲームを遊ぶ"><img src="opus-tools/thumbnail.png" alt="ゲーマー大学生サバイバー REAL のキービジュアル" width="1280" height="720" loading="lazy"></a>
       <div class="body">
         <h2 class="model">Claude Opus 5.5<small>ツールあり</small></h2>
-        <p class="title">ゲームは準備中です。</p>
-        <div class="actions"><span class="soon">準備中</span></div>
+        <p class="game-name">ゲーマー大学生サバイバー REAL</p>
+        <p class="desc">徹夜明けのキャンパスに押し寄せるペンギンとサルから、ゲーマー大学生が夜明けまで生き延びるヴァンパイアサバイバー風アクション。キャラや食べ物は写真風、ボイチャ怒号は本物の声。</p>
+        <ul class="tags"><li>PC・スマホ</li><li>10分（ショート5分）</li></ul>
+        <div class="actions"><a class="play" href="opus-tools/">遊ぶ</a></div>
+      </div>
+      <!-- 作り方の説明は opus-tools の info.json の notes から -->
+      <div class="how">
+        <p class="how-title">使ったツール</p>
+        <p class="desc">主人公・敵・食べ物・地面・タイトル背景は、PC上で動かした画像生成AI（ComfyUI＋DreamShaper 8）で作り、rembg で背景を切り抜きました。武器やアイテム（キーキャップ、コントローラー、マウス、ガチャカプセル、エナドリ缶、Wi-Fiルーター、バナナ）は Blender で3Dモデルを組んでレンダリングし、スキル「ボイチャ怒号」の叫び声は音声合成AI chatterbox で生成しています。動作確認は、ブラウザでの自動プレイ（ゲームオーバー・クリア・リトライ・スマホ操作）と、音声認識 faster-whisper による声の聞き取りチェックで行いました。</p>
       </div>
     </div>
   </section>
